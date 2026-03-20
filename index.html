@@ -1,142 +1,54 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roy | AI Agent & Automation Researcher</title>
-    <meta name="description" content="업무 자동화, AI Agent 개발, 대시보드 개발 전문 연구원 Roy의 포트폴리오입니다.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>초간단 메모장</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header id="header">
-        <nav>
-            <div class="logo">ROY</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-        <div class="mobile-menu">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#expertise">Expertise</a>
-            <a href="#contact">Contact</a>
+    <div class="wrapper">
+        <!-- Input Section -->
+        <div class="card">
+            <h1>✍️ 심플 메모장</h1>
+
+            <form id="memo-form">
+                <div class="form-group">
+                    <label for="memo-title">제목</label>
+                    <input type="text" id="memo-title" name="subject" placeholder="제목을 입력하세요" required
+                        autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="memo-content">내용</label>
+                    <textarea id="memo-content" name="content"
+                        placeholder="무슨 생각을 하고 계신가요? 내용을 자유롭게 작성해주세요."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">저장하기</button>
+                    <button type="reset" id="reset-btn">초기화</button>
+                </div>
+            </form>
         </div>
-    </header>
 
-    <main>
-        <section id="home" class="hero">
-            <div class="hero-content fade-in-up">
-                <h1>Data to <br><span class="highlight">Intelligence</span></h1>
-                <p class="subtitle">AI Agent & Process Automation Researcher</p>
-                <div class="cta-group">
-                    <a href="#contact" class="btn btn-primary">Contact Me</a>
-                    <a href="#about" class="btn btn-secondary">More about Roy</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">Who is Roy?</h2>
-                <div class="about-grid">
-                    <div class="about-text fade-in">
-                        <p class="lead">"복잡한 문제를 가장 단순하게 해결합니다."</p>
-                        <p>
-                            저는 <strong>L사 연구원</strong>으로서 파이썬과 AI 자동화를 통해 업무 프로세스 혁신을 이끌고 있습니다. 
-                            단순히 기술을 적용하는 것을 넘어, 팀과 연구소가 함께 성장하는 <strong>DX(Digital Transformation)</strong>와 
-                            <strong>AX(AI Transformation)</strong> 문화를 만들어가고 있습니다.
-                        </p>
-                        <p>
-                            제조업 R&D 분야에서 다양한 팀의 과제를 코칭하며 실무에 필요한 자동화 경험을 쌓아왔습니다. 
-                            저의 강점은 누구나 이해하기 쉽게 지식을 전달하고, 고객의 문제를 빠르게 파악하여 정확한 해결책을 제시하는 것입니다.
-                        </p>
-                    </div>
-                    <div class="about-details fade-in delay-200">
-                        <div class="detail-item">
-                            <h3>Career</h3>
-                            <p>L사 연구원 (현)</p>
-                            <p>DX/AX 사내 강사 & 코치</p>
-                        </div>
-                        <div class="detail-item">
-                            <h3>Author</h3>
-                            <p>사장님 몰래하는 파이썬 업무 자동화</p>
-                            <a href="https://www.yes24.com/product/goods/124409746" target="_blank" class="text-link">도서 보러가기 →</a>
-                        </div>
-                        <div class="detail-item">
-                            <h3>Blog</h3>
-                            <p>Coding Kindergarten</p>
-                            <a href="https://coding-kindergarten.tistory.com/" target="_blank" class="text-link">블로그 방문하기 →</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="expertise" class="section black-bg">
-            <div class="container">
-                <h2 class="section-title text-white fade-in">Expertise</h2>
-                <div class="cards-grid">
-                    <div class="card fade-in-up delay-100">
-                        <div class="card-icon">01</div>
-                        <h3>업무 자동화</h3>
-                        <p>Python을 활용한 반복 업무 자동화 및 프로세스 최적화. 업무 효율성을 극대화하는 솔루션을 설계합니다.</p>
-                    </div>
-                    <div class="card fade-in-up delay-200">
-                        <div class="card-icon">02</div>
-                        <h3>AI Agent 개발</h3>
-                        <p>LLM 기반의 AI Agent를 개발하여 실무에 적용. 지능형 업무 보조 시스템을 구축합니다.</p>
-                    </div>
-                    <div class="card fade-in-up delay-300">
-                        <div class="card-icon">03</div>
-                        <h3>대시보드 개발</h3>
-                        <p>데이터를 직관적으로 시각화하여 의사결정을 돕는 인사이트 대시보드를 구축합니다.</p>
-                    </div>
-                    <div class="card fade-in-up delay-400">
-                        <div class="card-icon">04</div>
-                        <h3>교육 & 코칭</h3>
-                        <p>DX/AX 기술 교육 및 멘토링. 복잡한 기술을 누구나 알기 쉽게 설명하여 조직의 역량을 높입니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">Contact</h2>
-                <p class="contact-desc fade-in">
-                    업무 효율화나 AI 도입에 대해 궁금한 점이 있으신가요?<br>
-                    언제든 편하게 연락주세요.
-                </p>
-                <div class="contact-box fade-in-up">
-                    <a href="mailto:codingswson@gmail.com" class="email-link">
-                        codingswson@gmail.com
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Roy. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://coding-kindergarten.tistory.com/" target="_blank">Blog</a>
-                <a href="https://www.yes24.com/product/goods/124409746" target="_blank">Book</a>
+        <!-- List Section -->
+        <div class="card" style="padding-top: 2rem;">
+            <h2>
+                내 메모 리스트
+                <span style="font-size: 0.85rem; font-weight: normal; color: #6b7280;" id="memo-count">(0개)</span>
+            </h2>
+            <div id="memo-list" class="memo-list">
+                <!-- Memos will be inserted here -->
+                <div class="empty-message">작성된 메모가 없습니다.</div>
             </div>
         </div>
-    </footer>
+    </div>
 
+    <!-- Script connected at the end -->
     <script src="script.js"></script>
 </body>
+
 </html>

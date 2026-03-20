@@ -1,61 +1,90 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Header Scroll Effect
-    const header = document.getElementById('header');
+// DOM Elements
+const form = document.getElementById('memo-form');
+const listContainer = document.getElementById('memo-list');
+const countSpan = document.getElementById('memo-count');
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
+// State Management
+let memos = JSON.parse(localStorage.getItem('memos')) || [];
 
-    // Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.querySelector('.mobile-menu');
-    const mobileLinks = document.querySelectorAll('.mobile-menu a');
+// Initialize
+renderMemos();
 
-    hamburger.addEventListener('click', () => {
-        mobileMenu.classList.toggle('active');
-        // Simple hamburger animation toggle
-        const spans = hamburger.querySelectorAll('span');
-        if (mobileMenu.classList.contains('active')) {
-            spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-            spans[1].style.opacity = '0';
-            spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-        } else {
-            spans[0].style.transform = 'none';
-            spans[1].style.opacity = '1';
-            spans[2].style.transform = 'none';
-        }
-    });
+// Event Listeners
+form.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevent page reload
 
-    // Close mobile menu when link is clicked
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            const spans = hamburger.querySelectorAll('span');
-            spans[0].style.transform = 'none';
-            spans[1].style.opacity = '1';
-            spans[2].style.transform = 'none';
-        });
-    });
+    const titleInput = document.getElementById('memo-title');
+    const contentInput = document.getElementById('memo-content');
 
-    // Intersection Observer for Animation
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
+    const newMemo = {
+        id: Date.now(), // Unique ID
+        title: titleInput.value,
+        content: contentInput.value,
+        date: new Date().toLocaleString()
     };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
-            }
-        });
-    }, observerOptions);
+    // Add to array
+    memos.unshift(newMemo); // Add to beginning
 
-    const animatedElements = document.querySelectorAll('.fade-in, .fade-in-up');
-    animatedElements.forEach(el => observer.observe(el));
+    // Save to LocalStorage
+    saveMemos();
+
+    // Update UI
+    renderMemos();
+
+    // Reset Form properly
+    form.reset();
+    titleInput.focus();
 });
+
+// Functions
+function saveMemos() {
+    localStorage.setItem('memos', JSON.stringify(memos));
+}
+
+function deleteMemo(id) {
+    if (confirm('정말로 이 메모를 삭제하시겠습니까?')) {
+        memos = memos.filter(memo => memo.id !== id);
+        saveMemos();
+        renderMemos();
+    }
+}
+
+function renderMemos() {
+    // Update Count
+    countSpan.textContent = `(${memos.length}개)`;
+
+    // Clear list
+    listContainer.innerHTML = '';
+
+    if (memos.length === 0) {
+        listContainer.innerHTML = '<div class="empty-message">작성된 메모가 없습니다.</div>';
+        return;
+    }
+
+    // Render Items
+    memos.forEach(memo => {
+        const item = document.createElement('div');
+        item.className = 'memo-item';
+        item.innerHTML = `
+            <div class="memo-header">
+                <span class="memo-subject">${escapeHtml(memo.title)}</span>
+                <button class="delete-btn" onclick="deleteMemo(${memo.id})" title="삭제">&times;</button>
+            </div>
+            <div class="memo-date">${memo.date}</div>
+            <div class="memo-body">${escapeHtml(memo.content)}</div>
+        `;
+        listContainer.appendChild(item);
+    });
+}
+
+// XSS Prevention helper
+function escapeHtml(text) {
+    if (!text) return '';
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
